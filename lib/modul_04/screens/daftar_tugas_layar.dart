@@ -1,11 +1,19 @@
+
 import 'package:flutter/material.dart';
+
 import '../models/tugas.dart';
 import '../widgets/kartu_tugas.dart';
+import '../data/hasil_pilih.dart';
 import 'form_tugas_layar.dart';
 import 'detail_tugas_layar.dart';
 
 class DaftarTugasLayar extends StatefulWidget {
-  const DaftarTugasLayar({super.key});
+  final PerangkatLampiran? perangkat;
+
+  const DaftarTugasLayar({
+    super.key,
+    this.perangkat,
+  });
 
   @override
   State<DaftarTugasLayar> createState() => _DaftarTugasLayarState();
@@ -21,7 +29,9 @@ class _DaftarTugasLayarState extends State<DaftarTugasLayar> {
     final hasil = await Navigator.push<Tugas>(
       context,
       MaterialPageRoute(
-        builder: (context) => const FormTugasLayar(),
+        builder: (context) => FormTugasLayar(
+          perangkat: widget.perangkat,
+        ),
       ),
     );
 

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'screens/announcement_list_screen.dart';
 import 'screens/daftar_tugas_layar.dart';
+import 'data/perangkat_nyata.dart';
 
 class Modul04App extends StatelessWidget {
   const Modul04App({super.key});
@@ -52,7 +54,9 @@ class PilihanModul04Screen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => const DaftarTugasLayar(),
+                    builder: (_) => DaftarTugasLayar(
+                      perangkat: PerangkatNyata(),
+                    ),
                   ),
                 );
               },

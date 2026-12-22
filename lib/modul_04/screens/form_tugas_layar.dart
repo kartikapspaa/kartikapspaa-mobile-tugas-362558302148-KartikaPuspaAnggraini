@@ -1,8 +1,17 @@
+
 import 'package:flutter/material.dart';
+
 import '../models/tugas.dart';
+import '../data/hasil_pilih.dart';
+import '../widgets/bagian_lampiran.dart';
 
 class FormTugasLayar extends StatefulWidget {
-  const FormTugasLayar({super.key});
+  final PerangkatLampiran? perangkat;
+
+  const FormTugasLayar({
+    super.key,
+    this.perangkat,
+  });
 
   @override
   State<FormTugasLayar> createState() => _FormTugasLayarState();
@@ -11,6 +20,10 @@ class FormTugasLayar extends StatefulWidget {
 class _FormTugasLayarState extends State<FormTugasLayar> {
   final _formKey = GlobalKey<FormState>();
   final _judulController = TextEditingController();
+
+  bool _memilih = false;
+  String? _lampiran;
+  HasilPilih? _hasil;
 
   @override
   void dispose() {
@@ -22,10 +35,41 @@ class _FormTugasLayarState extends State<FormTugasLayar> {
     if (_formKey.currentState!.validate()) {
       final tugas = Tugas(
         judul: _judulController.text.trim(),
+        lampiran: _lampiran,
       );
 
       Navigator.pop(context, tugas);
     }
+  }
+
+  Future<void> _pilih(SumberLampiran sumber) async {
+    setState(() {
+      _memilih = true;
+      _hasil = null;
+    });
+
+    HasilPilih hasil;
+
+    try {
+      hasil = await widget.perangkat!.pilih(sumber);
+    } catch (_) {
+      hasil = const Galat('Lampiran tidak dapat dipilih. Coba lagi.');
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      if (hasil is Berhasil) {
+        _lampiran = hasil.lampiran;
+      }
+
+      _hasil = hasil;
+      _memilih = false;
+    });
+  }
+
+  void _bukaPengaturan() {
+    widget.perangkat!.bukaPengaturan(_hasil!);
   }
 
   @override
@@ -38,7 +82,7 @@ class _FormTugasLayarState extends State<FormTugasLayar> {
         padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
-          child: Column(
+          child: ListView(
             children: [
               TextFormField(
                 controller: _judulController,
@@ -53,13 +97,18 @@ class _FormTugasLayarState extends State<FormTugasLayar> {
                   return null;
                 },
               ),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: simpan,
-                  child: const Text('Simpan'),
+              if (widget.perangkat != null)
+                BagianLampiran(
+                  memilih: _memilih,
+                  lampiran: _lampiran,
+                  hasil: _hasil,
+                  onPilih: _pilih,
+                  onPengaturan: _bukaPengaturan,
                 ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: _memilih ? null : simpan,
+                child: const Text('Simpan'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(context),
