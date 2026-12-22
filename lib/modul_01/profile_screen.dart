@@ -27,11 +27,11 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const Color(0xFFD8D8D8), //tahap 4 Scaffold 0xFFF8FAFC
       appBar: AppBar(
         title: const Text('Profil Mahasiswa', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: const Color(0xFF0284C7),
-        foregroundColor: Colors.white,
+        backgroundColor: const Color(0xFFFBCFE8), //AppBar 0xFF0284C7
+        foregroundColor: Colors.white, //Warna teks dan ikon di AppBar
         centerTitle: true,
       ),
       // Placeholder sementara sebelum diisi konten profil
@@ -51,7 +51,7 @@ class ProfileScreen extends StatelessWidget {
                   color: const Color(0xFFE0F2FE),
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: const Color(0xFF0284C7),
+                    color: const Color(0xFFFBCFE8), //lingkaran avatar 0xFF0284C7
                     width: 3,
                   ),
                 ),
@@ -107,7 +107,7 @@ class ProfileScreen extends StatelessWidget {
                     children: [
                       _InfoRow(
                         icon: Icons.business_rounded,
-                        label: 'Jurusan',
+                        label: 'Jurusan / Kampus',
                         value: 'Bisnis dan Informatika',
                       ),
                       Divider(height: 24, color: Color(0xFFF1F5F9)),
@@ -125,14 +125,28 @@ class ProfileScreen extends StatelessWidget {
                       Divider(height: 24, color: Color(0xFFF1F5F9)),
                       _InfoRow(
                         icon: Icons.calendar_today_rounded,
-                        label: 'Semester / TA',
+                        label: 'Semester & Angkatan',
                         value: 'Semester 3 (2026/2027)',
+                      ),
+                      Divider(height: 24, color: Color(0xFFF1F5F9)),
+                      _InfoRow(
+                        icon: Icons.code_rounded,
+                        label: 'Repository GitHub',
+                        value: 'https://github.com/kartikapspaa/kartikapspaa-mobile-tugas-362558302148-KartikaPuspaAnggraini',
+                      ),
+                      Divider(height: 24, color: Color(0xFFF1F5F9)),
+                      _InfoRow(
+                        icon: Icons.star_rounded,
+                        label: 'Fokus Keahlian',
+                        value: 'Mobile UI/UX & Flutter Development',
                       ),
                     ],
                   ),
                 ),
               ),
               const SizedBox(height: 24),
+
+              
 
               // Tombol verifikasi dengan feedback SnackBar
               SizedBox(
