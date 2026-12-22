@@ -14,32 +14,37 @@ class CourseCard extends StatelessWidget {
       elevation: 2,
       margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      // Pakai Stack agar badge SKS bisa menimpa pojok kanan atas kartu
       child: Stack(
         children: [
-          // Konten utama kartu
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  course.code,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.8,
+                // Beri padding kanan agar tidak menabrak badge SKS
+                Padding(
+                  padding: const EdgeInsets.only(right: 50.0),
+                  child: Text(
+                    course.code,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.8,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 6),
 
-                // Batasi judul maksimal 2 baris agar tinggi kartu tetap konsisten
-                Text(
-                  course.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+                // Judul mata kuliah (dibatasi padding kanan juga)
+                Padding(
+                  padding: const EdgeInsets.only(right: 50.0),
+                  child: Text(
+                    course.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -61,20 +66,21 @@ class CourseCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
 
-                // Ruang kelas/lab
+                // Ruang kelas/lab (DIBUNGKUS EXPANDED AGAR TIDAK OVERFLOW)
                 Row(
                   children: [
                     Icon(Icons.meeting_room_outlined, size: 16, color: theme.colorScheme.onSurfaceVariant),
                     const SizedBox(width: 6),
-                    Text(
-                      course.room,
-                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    Expanded(
+                      child: Text(
+                        course.room,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      ),
                     ),
                   ],
                 ),
-                // Jarak vertikal tetap sebelum progress bar.
-                // Jangan gunakan Spacer: tinggi Column ini mengikuti konten Card,
-                // sehingga tidak memiliki sisa tinggi yang pasti untuk dibagi.
                 const SizedBox(height: 16),
 
                 // Progress bar silabus
