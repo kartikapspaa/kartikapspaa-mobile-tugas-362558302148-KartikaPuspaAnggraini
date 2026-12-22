@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:poliwangi_mobile_starter/modul_03/models/krs_course.dart';
+import 'package:poliwangi_mobile_starter/modul_03/models/krs_course.txt';
 import 'package:poliwangi_mobile_starter/modul_03/providers/krs_provider.dart';
-import 'package:poliwangi_mobile_starter/modul_03/screens/krs_list_screen.dart';
-import 'package:poliwangi_mobile_starter/modul_03/screens/add_krs_screen.dart';
-import 'package:poliwangi_mobile_starter/modul_03/screens/course_detail_screen.dart';
+import 'package:poliwangi_mobile_starter/modul_03/screens/krs_list_screen.txt';
+import 'package:poliwangi_mobile_starter/modul_03/screens/add_krs_screen.txt';
+import 'package:poliwangi_mobile_starter/modul_03/screens/course_detail_screen.txt';
 
 void main() {
   group(

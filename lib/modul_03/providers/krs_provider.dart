@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/krs_course.dart';
+import '../models/krs_course.txt';
 
 // Notifier Riverpod 3 untuk mengelola daftar KRS yang diambil mahasiswa.
 class KrsNotifier extends Notifier<List<KrsCourse>> {
