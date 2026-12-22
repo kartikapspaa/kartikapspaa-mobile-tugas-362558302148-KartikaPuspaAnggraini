@@ -14,8 +14,8 @@ Panduan interaktif lengkap: [Portal Codelabs TRPL Poliwangi](https://codelabs-po
 
 | Informasi | Data Mahasiswa |
 |---|---|
-| **Nama Lengkap** | Kartika Puspa Anggraini *(Ganti dengan Nama Lengkap Anda)* |
-| **NIM** | 362558302148 *(Ganti dengan NIM Asli Anda)* |
+| **Nama Lengkap** | Kartika Puspa Anggraini |
+| **NIM** | 362558302148 |
 | **Kelas / Angkatan** | TRPL 2B / 2025 |
 | **Dosen Pengampu** | Sepyan Purnama Kristanto, M.Kom. |
 

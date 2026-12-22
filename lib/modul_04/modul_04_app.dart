@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,7 +33,9 @@ class PilihanModul04Screen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Modul 04')),
+      appBar: AppBar(
+        title: const Text('Modul 04'),
+      ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -41,7 +44,7 @@ class PilihanModul04Screen extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
+                  MaterialPageRoute<void>(
                     builder: (_) => const AnnouncementListScreen(),
                   ),
                 );
@@ -53,8 +56,8 @@ class PilihanModul04Screen extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => DaftarTugasLayar(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const DaftarTugasLayar(
                       perangkat: PerangkatNyata(),
                     ),
                   ),
