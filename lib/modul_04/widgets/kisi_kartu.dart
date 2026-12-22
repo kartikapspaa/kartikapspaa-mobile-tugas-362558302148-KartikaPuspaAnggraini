@@ -5,11 +5,13 @@ import 'kartu_tugas.dart';
 class KisiKartu extends StatelessWidget {
   final List<Tugas> daftarTugas;
   final Function(int) onUbah;
+  final Function(Tugas) onBuka;
 
   const KisiKartu({
     super.key,
     required this.daftarTugas,
     required this.onUbah,
+    required this.onBuka,
   });
 
   @override
@@ -27,11 +29,14 @@ class KisiKartu extends StatelessWidget {
           children: List.generate(
             daftarTugas.length,
             (index) {
+              final tugas = daftarTugas[index];
+
               return SizedBox(
                 width: lebarKartu,
                 child: KartuTugas(
-                  tugas: daftarTugas[index],
+                  tugas: tugas,
                   onUbah: () => onUbah(index),
+                  onBuka: () => onBuka(tugas),
                 ),
               );
             },

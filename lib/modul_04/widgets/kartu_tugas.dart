@@ -4,34 +4,28 @@ import '../models/tugas.dart';
 class KartuTugas extends StatelessWidget {
   final Tugas tugas;
   final VoidCallback onUbah;
+  final VoidCallback onBuka;
 
   const KartuTugas({
     super.key,
     required this.tugas,
     required this.onUbah,
+    required this.onBuka,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                tugas.judul,
-              ),
-            ),
-            Checkbox(
-              value: tugas.selesai,
-              semanticLabel: 'Status ${tugas.judul}',
-              onChanged: (value) {
-                onUbah();
-              },
-            ),
-          ],
+      child: ListTile(
+        title: Text(tugas.judul),
+        subtitle: Text(
+          tugas.selesai ? 'Selesai' : 'Belum selesai',
         ),
+        leading: Checkbox(
+          value: tugas.selesai,
+          onChanged: (_) => onUbah(),
+        ),
+        onTap: onBuka,
       ),
     );
   }

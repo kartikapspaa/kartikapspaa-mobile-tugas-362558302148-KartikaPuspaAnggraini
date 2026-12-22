@@ -1,28 +1,51 @@
 import 'package:flutter/material.dart';
 import '../models/tugas.dart';
-import '../widgets/kisi_kartu.dart';
+import '../widgets/kartu_tugas.dart';
+import 'form_tugas_layar.dart';
+import 'detail_tugas_layar.dart';
 
 class DaftarTugasLayar extends StatefulWidget {
   const DaftarTugasLayar({super.key});
 
   @override
-  State<DaftarTugasLayar> createState() =>
-      _DaftarTugasLayarState();
+  State<DaftarTugasLayar> createState() => _DaftarTugasLayarState();
 }
 
 class _DaftarTugasLayarState extends State<DaftarTugasLayar> {
-  final List<Tugas> daftarTugas = [
-    Tugas(judul: 'Baca materi Dart', selesai: true),
+  final List<Tugas> daftar = [
+    Tugas(judul: 'Baca materi Dart'),
     Tugas(judul: 'Rancang layar daftar'),
-    Tugas(
-      judul: 'Susun laporan praktikum pemrograman perangkat bergerak',
-    ),
   ];
+
+  Future<void> tambahTugas() async {
+    final hasil = await Navigator.push<Tugas>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const FormTugasLayar(),
+      ),
+    );
+
+    if (!mounted || hasil == null) return;
+
+    setState(() {
+      daftar.add(hasil);
+    });
+  }
+
+  void bukaDetail(Tugas tugas) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailTugasLayar(tugas: tugas),
+      ),
+    ).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
 
   void ubahStatus(int index) {
     setState(() {
-      daftarTugas[index].selesai =
-          !daftarTugas[index].selesai;
+      daftar[index].selesai = !daftar[index].selesai;
     });
   }
 
@@ -32,14 +55,25 @@ class _DaftarTugasLayarState extends State<DaftarTugasLayar> {
       appBar: AppBar(
         title: const Text('Tugas Kuliah'),
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: KisiKartu(
-            daftarTugas: daftarTugas,
-            onUbah: ubahStatus,
-          ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: ListView.builder(
+          itemCount: daftar.length,
+          itemBuilder: (context, index) {
+            final tugas = daftar[index];
+
+            return KartuTugas(
+              tugas: tugas,
+              onUbah: () => ubahStatus(index),
+              onBuka: () => bukaDetail(tugas),
+            );
+          },
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: tambahTugas,
+        tooltip: 'Tambah tugas',
+        child: const Icon(Icons.add),
       ),
     );
   }

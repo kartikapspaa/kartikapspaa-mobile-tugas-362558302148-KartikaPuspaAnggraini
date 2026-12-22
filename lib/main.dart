@@ -34,7 +34,7 @@ class ModuleLauncherScreen extends StatefulWidget {
   // Konfigurasi batas modul aktif perkuliahan (diatur oleh Dosen Pengampu)
   // Mahasiswa hanya dapat mengakses modul dengan nomor <= activeModuleUntil
   static const int activeModuleUntil =
-      2; // Saat ini: Minggu ke-2 (Modul 01 & 02 terbuka)
+      4; // Saat ini: Minggu ke-2 (Modul 01 & 02 terbuka)
 
   // Token akses kelas untuk membuka modul saat praktikum di lab atau izin khusus
   static const Map<int, List<String>> modulePasscodes = {
@@ -279,11 +279,10 @@ class _ModuleLauncherScreenState extends State<ModuleLauncherScreen> {
             subtitle: 'go_router & Riverpod Notifier (KRS App)',
             builder: () => const Modul03App(),
           ),
-          const SizedBox(height: 10),
           _buildModuleCard(
             moduleNumber: 4,
-            title: 'Networking & REST API',
-            subtitle: 'Dio Client, Repository Pattern & 4-State UI',
+            title: 'Layout Responsif, Tema, dan Aksesibilitas',
+            subtitle: 'LayoutBuilder, tema, dan aksesibilitas Flutter',
             builder: () => const Modul04App(),
           ),
           const SizedBox(height: 10),
